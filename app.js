@@ -97,7 +97,7 @@ function bindEvents(){
   const cancel=e.target.closest("[data-cancel]");if(cancel){const list=bookings().map(b=>b.id===cancel.dataset.cancel?{...b,cancelled:true}:b);saveBookings(list);renderBookings();renderNextBooking();toast("Запись отменена");return}
  });
  $("#heroBookBtn").onclick=()=>openModal();
- $("#emptyBookBtn")?.addEventListener("click",()=>openModal());
+ $("#emptyBookBtn").onclick=()=>openModal();
  $("#firstBookingBtn")?.addEventListener("click",()=>openModal());
  $("#closeModal").onclick=closeModal;
  $("#bookingModal").addEventListener("click",e=>{if(e.target.id==="bookingModal")closeModal()});
