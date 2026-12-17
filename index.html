@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7eef1">
+  <title>Beauty Studio — онлайн-запись</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home" aria-label="На главную">BEAUTY <span>STUDIO</span></a>
+    <nav aria-label="Главная навигация">
+      <button class="nav-link active" data-page="home">Запись</button>
+      <button class="nav-link" data-page="bookings">Мои записи <span id="booking-count" class="count">0</span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="home-page" class="page">
+      <div class="hero">
+        <p class="eyebrow">ОНЛАЙН-ЗАПИСЬ</p>
+        <h1>Время для себя</h1>
+        <p class="hero-copy">Выберите услугу, удобную дату и время — и подтвердите запись за пару минут.</p>
+      </div>
+
+      <div class="booking-layout">
+        <section class="panel">
+          <div class="section-heading">
+            <span class="step">01</span>
+            <div><h2>Выберите услугу</h2><p>Что будем делать?</p></div>
+          </div>
+          <div id="service-list" class="service-list"></div>
+
+          <div class="section-heading next-heading">
+            <span class="step">02</span>
+            <div><h2>Дата и время</h2><p>Выберите удобный вариант</p></div>
+          </div>
+          <label class="field-label" for="booking-date">Дата посещения</label>
+          <input id="booking-date" class="date-input" type="date">
+          <div id="time-list" class="time-list" aria-label="Доступное время"></div>
+
+          <div class="section-heading next-heading">
+            <span class="step">03</span>
+            <div><h2>Ваши данные</h2><p>Чтобы мы могли связаться с вами</p></div>
+          </div>
+          <div class="form-grid">
+            <label class="field-label" for="client-name">Имя
+              <input id="client-name" type="text" maxlength="60" placeholder="Как к вам обращаться" autocomplete="name">
+            </label>
+            <label class="field-label" for="client-phone">Телефон
+              <input id="client-phone" type="tel" maxlength="25" placeholder="+7 (___) ___-__-__" autocomplete="tel">
+            </label>
+          </div>
+          <button id="confirm-booking" class="primary-btn" type="button">Подтвердить запись</button>
+          <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="summary-card">
+          <p class="eyebrow">ВАША ЗАПИСЬ</p>
+          <h2>Детали</h2>
+          <div class="summary-row"><span>Услуга</span><strong id="summary-service">Не выбрана</strong></div>
+          <div class="summary-row"><span>Длительность</span><strong id="summary-duration">—</strong></div>
+          <div class="summary-row"><span>Дата</span><strong id="summary-date">—</strong></div>
+          <div class="summary-row"><span>Время</span><strong id="summary-time">—</strong></div>
+          <div class="summary-total"><span>Стоимость</span><strong id="summary-price">—</strong></div>
+          <p class="summary-note">После подтверждения запись появится в разделе «Мои записи» на этом устройстве.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="bookings-page" class="page hidden">
+      <div class="hero compact">
+        <p class="eyebrow">ВАШИ ВИЗИТЫ</p>
+        <h1>Мои записи</h1>
+        <p class="hero-copy">Здесь отображаются все записи, созданные на этом устройстве.</p>
+      </div>
+      <div id="bookings-list" class="bookings-list"></div>
+    </section>
+  </main>
+
+  <footer><span>BEAUTY STUDIO</span><span>Красота начинается с заботы о себе</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
